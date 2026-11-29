@@ -58,8 +58,8 @@ section[id] { scroll-margin-top: 90px; }   /* anchors land below the sticky nav 
 .sec-head { margin-bottom: 48px; }
 .about { padding-top: 48px; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 56px; align-items: center; }
 .about-copy { display: grid; gap: 20px; justify-items: start; }
-.about-name { font: 700 clamp(18px, 1.8vw, 24px) var(--display); letter-spacing: -.01em; }
-.about-copy .display { margin: 0; font-size: clamp(20px, 2.9vw, 40px); white-space: nowrap; }
+.about-name { font: 800 clamp(34px, 5vw, 68px)/1.05 var(--display); letter-spacing: -.03em; }
+.about-copy .display { margin: 0; font-size: clamp(16px, 1.8vw, 24px); white-space: nowrap; }
 .about-photo { margin: 0; justify-self: start; width: 100%; max-width: 360px; display: grid; justify-items: center; gap: 26px; }
 .about-photo img { display: block; width: 100%; height: auto; border-radius: 28px; transform: rotate(2deg); box-shadow: 0 14px 30px rgba(0,0,0,.22); image-rendering: auto; }
 .socials { display: flex; gap: 12px; }

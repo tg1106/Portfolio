@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mona+Sans:wdth,wght@75..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261133">
+  <link rel="stylesheet" href="styles.css?v=20261134">
 </head>
 <body>
   <!-- one page-tall pixel canvas: sea across the top, wrapping down both sides of the page -->
@@ -180,7 +180,7 @@
         <div class="tabs" role="tablist" aria-label="Track me">
           <button class="tab" type="button" role="tab" data-tab="github" aria-selected="true">GitHub</button>
           <button class="tab" type="button" role="tab" data-tab="spotify" aria-selected="false">Spotify</button>
-          <button class="tab" type="button" role="tab" data-tab="diary" aria-selected="false">Diary</button>
+          <button class="tab" type="button" role="tab" data-tab="diary" aria-selected="false" hidden>Diary</button>
         </div>
       </div>
 
@@ -255,12 +255,12 @@
     <p>© Tharun Gopinath 2026 · a little pixel paradise made by <span class="mk"><i data-logo="claude" data-brand></i>Claude</span>, <span class="mk"><img class="mk-logo" src="assets/diet-coke.svg" alt="Diet Coke" width="48" height="18"> diet coke</span> and <span class="mk"><svg class="heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0463b" d="M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h9v2H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z"/></svg>love</span>.</p>
   </footer>
 
-  <script src="js/config.js?v=20261133"></script>
-  <script src="js/logos.js?v=20261133"></script>
-  <script src="js/theme.js?v=20261133"></script>
-  <script src="js/sea.js?v=20261133"></script>
-  <script src="js/props.js?v=20261133"></script>
-  <script src="js/harbor.js?v=20261133"></script>
+  <script src="js/config.js?v=20261134"></script>
+  <script src="js/logos.js?v=20261134"></script>
+  <script src="js/theme.js?v=20261134"></script>
+  <script src="js/sea.js?v=20261134"></script>
+  <script src="js/props.js?v=20261134"></script>
+  <script src="js/harbor.js?v=20261134"></script>
   <script>
     // logo-only chips for stickers and skill rows
     document.querySelectorAll('[data-chips]').forEach((el) => {
@@ -479,7 +479,7 @@
     // Diary: the cover swings open, a few pages riffle by and it settles on today; arrows turn to the previous or next day.
     const DIARY = {   // 'YYYY-MM-DD': the entry for that day. Add your own here.
       [(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })()]:
-        'Sample entry: built a little pixel beach today, with a kraken that only shows its arms and a lighthouse that turns. Replace this with your own words.',
+        'day08: bigram model in pytorch. learnt concepts of pytorch and worked more on developing my portfolio website.',
     };
     const diary = (function () {
       const book = $('book'), pl = $('pg-l'), pr = $('pg-r'), leaf = $('leaf'), front = leaf.querySelector('.front'), back = leaf.querySelector('.back');

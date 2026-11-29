@@ -180,7 +180,9 @@ html[data-night="1"] .edu { filter: brightness(.86); }
 .wm-me { width: 216px; height: 252px; image-rendering: pixelated; }
 .walkman { position: relative; display: grid; grid-template-columns: 192px minmax(0, 1fr); gap: 26px; align-items: center; flex: 0 1 720px; min-width: min(520px, 100%); padding: 22px 64px 22px 22px;
   color: #1d1b1b; background: #f2b04f; border: 4px solid #1d1b1b; box-shadow: 8px 8px 0 #1d1b1b, inset 4px 4px 0 #ffd58a, inset -4px -4px 0 #c2761f; }
-.wm-cover { display: block; width: 192px; height: 192px; background: #6b5bd6; border: 4px solid #1d1b1b; box-shadow: 4px 4px 0 #c2761f; }
+.wm-cover { width: 192px; height: 192px; border: 4px solid #1d1b1b; background: #c2761f; box-shadow: 4px 4px 0 #c2761f; }
+.wm-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wm-cover img[hidden] { display: none; }
 .wm-main { display: grid; gap: 6px; min-width: 0; }
 .wm-title { overflow-wrap: anywhere; font: 800 clamp(20px, 2.6vw, 30px)/1.2 ui-monospace, Menlo, Consolas, monospace; }
 .wm-artist { font: 600 15px ui-monospace, Menlo, Consolas, monospace; opacity: .8; }

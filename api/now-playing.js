@@ -17,7 +17,7 @@
 
 const ROOT = 'https://ws.audioscrobbler.com/2.0/';
 const NO_ART = '2a96cbd8b46e442fc41c2b86b821562f';   // the grey star Last.fm sends when a song has no cover
-const durations = new Map();                           // 'artist|title' -> ms (0 = unknown); a song's length never changes
+const infos = new Map();                               // 'artist|title' -> { ms (0 = unknown), cover }; neither changes
 
 async function lastfm(params) {
   const { LASTFM_API_KEY: key } = process.env;
@@ -27,13 +27,17 @@ async function lastfm(params) {
   return j;
 }
 
-async function duration(artist, title) {
+async function info(artist, title) {
   const k = artist + '|' + title;
-  if (durations.has(k)) return durations.get(k);
-  let ms = 0;
-  try { ms = +(await lastfm({ method: 'track.getInfo', artist, track: title, autocorrect: 1 })).track.duration || 0; } catch (e) { /* no length: the page copes */ }
-  durations.set(k, ms);
-  return ms;
+  if (infos.has(k)) return infos.get(k);
+  const out = { ms: 0, cover: null };
+  try {
+    const t = (await lastfm({ method: 'track.getInfo', artist, track: title, autocorrect: 1 })).track;
+    out.ms = +t.duration || 0;
+    out.cover = coverOf(t.album || {});
+  } catch (e) { /* no length or cover: the page copes */ }
+  infos.set(k, out);
+  return out;
 }
 
 const artistOf = (t) => (t.artist && (t.artist.name || t.artist['#text'])) || '';
@@ -55,16 +59,16 @@ module.exports = async (req, res) => {
     if (!cur) return res.status(200).json({ isPlaying: false });
     const playing = !!(cur['@attr'] && cur['@attr'].nowplaying === 'true');
     const title = cur.name, artist = artistOf(cur);
-    const durationMs = await duration(artist, title);
+    const { ms: durationMs, cover } = await info(artist, title);
     let progressMs = playing ? null : 0;
     const prev = playing && tracks[1];
     if (prev && prev.date && durationMs) {            // this song started when the previous one ended
-      const started = +prev.date.uts * 1000 + (await duration(artistOf(prev), prev.name));
+      const started = +prev.date.uts * 1000 + (await info(artistOf(prev), prev.name)).ms;
       const p = Date.now() - started;
       if (p >= 0 && p <= durationMs) progressMs = p;
     }
     res.status(200).json({
-      isPlaying: playing, title, artist, album: (cur.album && cur.album['#text']) || '', cover: coverOf(cur),
+      isPlaying: playing, title, artist, album: (cur.album && cur.album['#text']) || '', cover: coverOf(cur) || cover,
       durationMs: durationMs || null, progressMs, url: cur.url,
     });
   } catch (e) {

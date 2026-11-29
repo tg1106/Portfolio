@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mona+Sans:wdth,wght@75..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261129">
+  <link rel="stylesheet" href="styles.css?v=20261132">
 </head>
 <body>
   <!-- one page-tall pixel canvas: sea across the top, wrapping down both sides of the page -->
@@ -302,7 +302,7 @@
         <p class="lede" id="sp-note"></p>
         <div class="wm-row">
           <div class="walkman" id="walkman">
-            <canvas class="wm-cover" id="sp-cover" width="320" height="320" role="img" aria-label="Album cover"></canvas>
+            <div class="wm-cover"><img id="sp-cover" alt="Album cover" width="192" height="192" hidden></div>
             <div class="wm-main">
               <div class="wm-title"><span id="sp-title">…</span></div>
               <div class="wm-artist" id="sp-artist"></div>
@@ -358,12 +358,12 @@
     <p>© Tharun Gopinath 2026 · a little pixel paradise made by <span class="mk"><i data-logo="claude" data-brand></i>Claude</span>, <span class="mk"><img class="mk-logo" src="assets/diet-coke.svg" alt="Diet Coke" width="48" height="18"> diet coke</span> and <span class="mk"><svg class="heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0463b" d="M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h9v2H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z"/></svg>love</span>.</p>
   </footer>
 
-  <script src="js/config.js?v=20261129"></script>
-  <script src="js/logos.js?v=20261129"></script>
-  <script src="js/theme.js?v=20261129"></script>
-  <script src="js/sea.js?v=20261129"></script>
-  <script src="js/props.js?v=20261129"></script>
-  <script src="js/harbor.js?v=20261129"></script>
+  <script src="js/config.js?v=20261132"></script>
+  <script src="js/logos.js?v=20261132"></script>
+  <script src="js/theme.js?v=20261132"></script>
+  <script src="js/sea.js?v=20261132"></script>
+  <script src="js/props.js?v=20261132"></script>
+  <script src="js/harbor.js?v=20261132"></script>
   <script>
     // logo-only chips for stickers and skill rows
     document.querySelectorAll('[data-chips]').forEach((el) => {
@@ -537,30 +537,15 @@
         left.textContent = track.durationMs ? '-' + fmt(track.durationMs - p) : '--:--';
         bar.style.width = track.durationMs ? (p / track.durationMs * 100).toFixed(1) + '%' : '0%';
       }
-      // album cover at full resolution; without one a little vinyl record is drawn instead (on a 32x32 grid, scaled up)
-      const cg = cover.getContext('2d'); cg.imageSmoothingQuality = 'high';
-      function vinyl() {
-        cg.setTransform(10, 0, 0, 10, 0, 0);
-        cg.fillStyle = '#6b5bd6'; cg.fillRect(0, 0, 32, 32);
-        for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
-          const d = Math.hypot(x - 15.5, y - 15.5);
-          if (d < 13) { cg.fillStyle = d < 4 ? '#e0fd72' : d < 5.5 ? '#252525' : (Math.round(d) % 3 ? '#1b1b22' : '#2c2c36'); cg.fillRect(x, y, 1, 1); }
-        }
-        cg.fillStyle = '#fff'; cg.fillRect(9, 8, 2, 2); cg.fillRect(11, 7, 1, 1);
-        cg.setTransform(1, 0, 0, 1, 0, 0);
-      }
-      let coverUrl = null;
+      // the album art as it is; the frame stays empty when there is none or it fails to load
+      cover.onerror = () => { cover.hidden = true; };
       function setCover(url) {
-        if (url === coverUrl) return;
-        coverUrl = url;
-        if (!url) return vinyl();
-        const im = new Image();
-        im.onload = () => { if (coverUrl === url) { cg.clearRect(0, 0, 320, 320); cg.drawImage(im, 0, 0, 320, 320); } };
-        im.onerror = () => { if (coverUrl === url) vinyl(); };
-        im.src = url;
+        if (url === cover.getAttribute('src')) return;
+        cover.hidden = !url;
+        if (url) cover.src = url; else cover.removeAttribute('src');
       }
       function show() {
-        setCover(demo ? null : track.cover);
+        setCover(demo ? null : track.cover || null);
         title.textContent = track.title; artist.textContent = track.artist;
         // headphones on the ears only while a real song is playing, otherwise round the neck
         const on = !demo && track.isPlaying, mg = me.getContext('2d');

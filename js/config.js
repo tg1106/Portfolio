@@ -2,9 +2,9 @@
 window.LINKS = {
   "GITHUB_USER": "tg1106",
   "GITHUB_URL": "https://github.com/tg1106",
-  "LINKEDIN_URL": "",
-  "LEETCODE_URL": "",
-  "WEBSITE_URL": "",
+  "LINKEDIN_URL": "https://www.linkedin.com/in/tharun-gopinath",
+  "LEETCODE_URL": "https://leetcode.com/u/BNA6MtpEWL/",
+  "WEBSITE_URL": "https://thee-website.vercel.app",
   "EMAIL": "tharungopinath.work@gmail.com",
   "RESUME_URL": "assets/resume.pdf",
   "PROJECT_1_GITHUB": "https://github.com/tg1106/Build-GPT-Tokenizer-from-Scratch",

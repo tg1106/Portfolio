@@ -183,6 +183,10 @@ html[data-night="1"] .edu { filter: brightness(.86); }
 .wm-cover { width: 192px; height: 192px; border: 4px solid #1d1b1b; background: #c2761f; box-shadow: 4px 4px 0 #c2761f; }
 .wm-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .wm-cover img[hidden] { display: none; }
+.wm-cover i { display: none; width: 100%; height: 100%; border-radius: 50%; animation: spin 2.4s linear infinite;
+  background: radial-gradient(circle, #1d1b1b 0 3%, #e0fd72 4% 17%, transparent 18%), conic-gradient(transparent 0 10%, #ffffff40 14%, transparent 18% 60%, #ffffff40 64%, transparent 68%), repeating-radial-gradient(circle, #1b1b22 0 3px, #2c2c36 3px 5px); }
+.wm-cover img[hidden] + i { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .wm-main { display: grid; gap: 6px; min-width: 0; }
 .wm-title { overflow-wrap: anywhere; font: 800 clamp(20px, 2.6vw, 30px)/1.2 ui-monospace, Menlo, Consolas, monospace; }
 .wm-artist { font: 600 15px ui-monospace, Menlo, Consolas, monospace; opacity: .8; }
@@ -326,7 +330,7 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .zoro { display: block; left: 14%; }
-  .track, .boat, .boat-in, .prop-crab, .prop-palm canvas, .postcard.wash { animation: none; }
+  .track, .boat, .boat-in, .prop-crab, .prop-palm canvas, .postcard.wash, .wm-cover i { animation: none; }
   .book, .cover { transition: none; }
   .postcard { transition: none; }
   .marquee { overflow-x: auto; }

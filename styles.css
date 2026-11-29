@@ -143,6 +143,7 @@ html[data-night="1"] .postcard { filter: brightness(.84); }
 .half { display: flex; align-items: center; }
 .tk { display: inline-flex; align-items: center; gap: 10px; padding: 0 20px; color: #111; white-space: nowrap; font: 900 19px/1 var(--display); font-stretch: 125%; letter-spacing: .01em; text-transform: uppercase; }
 .tk svg { width: 22px; height: 22px; flex: none; }
+.tk img { width: 30px; height: 30px; flex: none; object-fit: contain; }
 .plus { color: #2d37f0; font: 900 28px/1 var(--display); }
 .marquee:hover .track { animation-play-state: paused; }
 @keyframes run { to { transform: translateX(-50%); } }
@@ -174,27 +175,14 @@ html[data-night="1"] .edu { filter: brightness(.86); }
 .tab-panel > .lede { margin: 14px 0 0; min-height: 1.5em; }
 .tab-panel > .heat-panel { margin-top: 28px; }
 
-/* walkman: one pixel panel. Cover on the left; tape, song, artist and progress on the right; the button is a tab on the top-right corner. */
-.walkman { position: relative; display: grid; grid-template-columns: 192px minmax(0, 1fr); gap: 26px; align-items: center; width: min(720px, 100%); margin-top: 30px; padding: 22px 64px 22px 22px;
+/* walkman: one pixel panel. Cover on the left; song, artist and progress on the right; the button is a tab on the top-right corner. Pixel me stands beside it. */
+.wm-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px; margin-top: 30px; }
+.wm-me { width: 216px; height: 252px; image-rendering: pixelated; }
+.walkman { position: relative; display: grid; grid-template-columns: 192px minmax(0, 1fr); gap: 26px; align-items: center; flex: 0 1 720px; min-width: min(520px, 100%); padding: 22px 64px 22px 22px;
   color: #1d1b1b; background: #f2b04f; border: 4px solid #1d1b1b; box-shadow: 8px 8px 0 #1d1b1b, inset 4px 4px 0 #ffd58a, inset -4px -4px 0 #c2761f; }
-.wm-cover { display: block; width: 192px; height: 192px; image-rendering: pixelated; background: #6b5bd6; border: 4px solid #1d1b1b; box-shadow: 4px 4px 0 #c2761f; }
+.wm-cover { display: block; width: 192px; height: 192px; background: #6b5bd6; border: 4px solid #1d1b1b; box-shadow: 4px 4px 0 #c2761f; }
 .wm-main { display: grid; gap: 6px; min-width: 0; }
-.wm-window { position: relative; display: flex; align-items: center; justify-content: space-between; height: 84px; margin-bottom: 10px; }
-.reel { position: relative; z-index: 1; flex: none; width: 70px; height: 70px; background: #e8e8ee; border: 4px solid #1d1b1b;
-  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-.reel-r { width: 58px; height: 58px; }
-.reel::before { content: ""; position: absolute; inset: 9px; background: repeating-conic-gradient(#2a2f36 0 12.5%, #e8e8ee 0 25%); }
-.reel::after { content: ""; position: absolute; inset: 20px; background: #2a2f36; }
-.reel-r::after { inset: 17px; }
-.walkman[data-state="playing"] .reel { animation: spin 1.2s steps(8) infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.wm-tape { position: absolute; left: 35px; right: 29px; top: 10px; bottom: 10px; border-block: 4px solid #1d1b1b; background: repeating-linear-gradient(90deg, #7a4a1d 0 8px, #5b3a1b 8px 16px); }
-.walkman[data-state="playing"] .wm-tape { animation: tape .5s steps(4) infinite; }
-@keyframes tape { to { background-position: 16px 0; } }
-.wm-title { overflow: hidden; white-space: nowrap; font: 800 clamp(20px, 2.6vw, 30px)/1.2 ui-monospace, Menlo, Consolas, monospace; }
-.wm-title span { display: inline-block; }
-.wm-title .scroll { padding-left: 100%; animation: ticker 10s linear infinite; }
-@keyframes ticker { to { transform: translateX(-100%); } }
+.wm-title { overflow-wrap: anywhere; font: 800 clamp(20px, 2.6vw, 30px)/1.2 ui-monospace, Menlo, Consolas, monospace; }
 .wm-artist { font: 600 15px ui-monospace, Menlo, Consolas, monospace; opacity: .8; }
 .wm-time { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; margin-top: 14px; font: 700 14px ui-monospace, Menlo, Consolas, monospace; }
 .wm-bar { height: 16px; border: 4px solid #1d1b1b; background: #ffd58a; }
@@ -312,6 +300,7 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
   .edu-grove { display: none; }
   .walkman { grid-template-columns: 1fr; padding-right: 22px; justify-items: center; }
   .wm-main { width: 100%; }
+  .wm-row { justify-content: center; }
   .wm-listen { writing-mode: horizontal-tb; width: auto; padding: 10px 16px; }
   .edu { grid-template-columns: 1fr; } .edu-logo-box { border-right: 0; border-bottom: 3px solid #252525; border-radius: 2px 2px 0 0; }
   .letters { flex-direction: row; margin-right: 0; }
@@ -335,7 +324,7 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .zoro { display: block; left: 14%; }
-  .track, .boat, .boat-in, .prop-crab, .prop-palm canvas, .postcard.wash, .reel, .wm-tape, .wm-title .scroll { animation: none; }
+  .track, .boat, .boat-in, .prop-crab, .prop-palm canvas, .postcard.wash { animation: none; }
   .book, .cover { transition: none; }
   .postcard { transition: none; }
   .marquee { overflow-x: auto; }

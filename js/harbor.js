@@ -150,13 +150,15 @@
 
   /* ---------- the pixel character (36x42): dark tousled hair, moustache, patterned pale-blue shirt ---------- */
   const HAIR = '#1c1512', SK = '#b27a52', SKD = '#8f5d3b', SH = '#d4e0ec', SHD = '#a9bfd8', PAT = '#e9dcc0', PL = '#6f9fcf', MOUTH = '#7a3b2c';
-  function meFrame(f, blink) {
+  function meFrame(f, blink, phones) {   // phones: 'ears' | 'neck' adds headphones and rests both arms
     const c = mk(36, 42, (r) => {
       const o = [0, 2, 0, -2][f];
       // waving arm (viewer's right): forearm, cuff, hand
+      if (phones) { r(28, 26, 5, 16, SH); r(32, 26, 1, 16, SHD); } else {
       r(30, 17, 4, 9, SH); r(33, 17, 1, 9, SHD);
       r(30 + (o >> 1), 11, 4, 7, SH); r(30 + (o >> 1), 17, 4, 1, SHD);
       r(29 + o, 6, 6, 5, SK); r(28 + o, 8, 1, 2, SK); r(34 + o, 7, 1, 3, SKD); r(30 + o, 5, 1, 1, SK); r(32 + o, 5, 1, 1, SK);
+      }
       // resting arm and torso
       r(3, 26, 5, 16, SH); r(3, 26, 1, 16, SHD);
       r(6, 24, 24, 18, SH); r(27, 24, 3, 18, SHD); r(6, 24, 1, 18, SHD);
@@ -177,6 +179,15 @@
       else { r(13, 12, 4, 2, '#ffffff'); r(15, 12, 2, 2, HAIR); r(19, 12, 4, 2, '#ffffff'); r(21, 12, 2, 2, HAIR); }
       r(18, 13, 1, 3, SKD); r(17, 16, 3, 1, SKD);
       r(14, 17, 9, 2, HAIR); r(16, 20, 5, 1, MOUTH); r(15, 19, 1, 1, MOUTH); r(21, 19, 1, 1, MOUTH);
+      const CUP = '#e0463b', BAND = '#f4efe6';
+      if (phones === 'ears') {
+        r(12, 0, 12, 2, BAND); r(10, 1, 3, 2, BAND); r(23, 1, 3, 2, BAND); r(9, 3, 2, 7, BAND); r(25, 3, 2, 7, BAND);
+        r(7, 10, 5, 7, CUP); r(24, 10, 5, 7, CUP);
+      } else if (phones === 'neck') {
+        // band hugging the neck, then two round cups with a dark rim and light pad on the collarbones
+        r(13, 20, 2, 4, HAIR); r(22, 20, 2, 4, HAIR); r(14, 22, 2, 2, HAIR); r(21, 22, 2, 2, HAIR);
+        [8, 22].forEach((x) => { r(x + 1, 23, 5, 8, HAIR); r(x, 24, 7, 6, HAIR); r(x + 1, 24, 5, 6, CUP); r(x + 2, 25, 3, 4, BAND); r(x + 3, 26, 1, 2, CUP); });
+      }
     });
     outline(c);
     return c;
@@ -280,6 +291,7 @@
       }, 50);
     }
   }
+  Beach.meFrame = meFrame;
   const meCv = document.querySelector('.boat-me');
   if (meCv) {
     meCv.width = 36; meCv.height = 42;

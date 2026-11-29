@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Mona+Sans:wdth,wght@75..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261128">
+  <link rel="stylesheet" href="styles.css?v=20261129">
 </head>
 <body>
   <!-- one page-tall pixel canvas: sea across the top, wrapping down both sides of the page -->
@@ -204,6 +204,17 @@
       </div>
       <div class="deck-wrap">
         <div class="deck" id="deck-cert" aria-live="polite">
+          <article class="postcard c-yel" data-kind="certificate">
+            <figure class="pc-pic"><img class="art" src="assets/iitb-logo.svg" alt="IIT Bombay crest" style="object-fit:contain;padding:10px;box-sizing:border-box"></figure>
+            <span class="stamp stamp-cert" aria-hidden="true"><i></i><b>Certificate</b><em>IITB</em></span>
+            <div class="pc-address">
+              <p class="pc-post">Certificate · Machine Learning</p>
+              <h3>IITB - Basics of Machine Learning</h3>
+              <p class="pc-text">Machine learning fundamentals, with Techfest, IIT Bombay.</p>
+              <p class="tech-label">Issued by:</p>
+              <div class="marquee" data-logos="iitbombay,techfest" data-label="Issued by"></div>
+            </div>
+          </article>
           <article class="postcard c-blue" data-kind="certificate">
             <figure class="pc-pic"><svg class="art" viewBox="0 0 252 126" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="252" height="126" fill="#3b9ec9"/><g fill="#fff"><rect x="40" y="62" width="120" height="30"/><rect x="58" y="46" width="52" height="20"/><rect x="92" y="34" width="46" height="26"/><rect x="132" y="48" width="34" height="18"/></g><g fill="#bbdafe"><rect x="40" y="86" width="120" height="6"/></g><g><rect x="196" y="78" width="12" height="40" fill="#d9402e"/><rect x="212" y="78" width="12" height="40" fill="#b8302a"/><rect x="190" y="52" width="40" height="40" fill="#f2c14e"/><rect x="196" y="58" width="28" height="28" fill="#e8a317"/><rect x="206" y="64" width="8" height="16" fill="#fff1da"/><rect x="202" y="68" width="16" height="8" fill="#fff1da"/></g></svg></figure>
             <span class="stamp stamp-cert" aria-hidden="true"><i></i><b>Certificate</b><em>Sample</em></span>
@@ -289,15 +300,17 @@
       <div class="tab-panel" id="tab-spotify" role="tabpanel" hidden>
         <h2 class="display">On my<br>walkman</h2>
         <p class="lede" id="sp-note"></p>
-        <div class="walkman" id="walkman" data-state="paused">
-          <canvas class="wm-cover" id="sp-cover" width="32" height="32" role="img" aria-label="Album cover"></canvas>
-          <div class="wm-main">
-            <div class="wm-window" aria-hidden="true"><div class="reel reel-l"></div><div class="wm-tape"></div><div class="reel reel-r"></div></div>
-            <div class="wm-title"><span id="sp-title">…</span></div>
-            <div class="wm-artist" id="sp-artist"></div>
-            <div class="wm-time"><div class="wm-bar" role="progressbar" aria-label="Song progress"><i id="sp-bar"></i></div><span id="sp-left">-0:00</span></div>
+        <div class="wm-row">
+          <div class="walkman" id="walkman">
+            <canvas class="wm-cover" id="sp-cover" width="320" height="320" role="img" aria-label="Album cover"></canvas>
+            <div class="wm-main">
+              <div class="wm-title"><span id="sp-title">…</span></div>
+              <div class="wm-artist" id="sp-artist"></div>
+              <div class="wm-time"><div class="wm-bar" role="progressbar" aria-label="Song progress"><i id="sp-bar"></i></div><span id="sp-left">-0:00</span></div>
+            </div>
+            <a class="wm-listen" id="sp-listen" href="https://open.spotify.com" target="_blank" rel="noopener">Vibe w/ me</a>
           </div>
-          <a class="wm-listen" id="sp-listen" href="https://open.spotify.com" target="_blank" rel="noopener">Vibe w/ me</a>
+          <canvas class="wm-me" id="sp-me" width="36" height="42" role="img"></canvas>
         </div>
       </div>
 
@@ -345,12 +358,12 @@
     <p>© Tharun Gopinath 2026 · a little pixel paradise made by <span class="mk"><i data-logo="claude" data-brand></i>Claude</span>, <span class="mk"><img class="mk-logo" src="assets/diet-coke.svg" alt="Diet Coke" width="48" height="18"> diet coke</span> and <span class="mk"><svg class="heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0463b" d="M1 0h2v1H1zM6 0h2v1H6zM0 1h4v1H0zM5 1h4v1H5zM0 2h9v2H0zM1 4h7v1H1zM2 5h5v1H2zM3 6h3v1H3zM4 7h1v1H4z"/></svg>love</span>.</p>
   </footer>
 
-  <script src="js/config.js?v=20261128"></script>
-  <script src="js/logos.js?v=20261128"></script>
-  <script src="js/theme.js?v=20261128"></script>
-  <script src="js/sea.js?v=20261128"></script>
-  <script src="js/props.js?v=20261128"></script>
-  <script src="js/harbor.js?v=20261128"></script>
+  <script src="js/config.js?v=20261129"></script>
+  <script src="js/logos.js?v=20261129"></script>
+  <script src="js/theme.js?v=20261129"></script>
+  <script src="js/sea.js?v=20261129"></script>
+  <script src="js/props.js?v=20261129"></script>
+  <script src="js/harbor.js?v=20261129"></script>
   <script>
     // logo-only chips for stickers and skill rows
     document.querySelectorAll('[data-chips]').forEach((el) => {
@@ -507,7 +520,7 @@
     // must stay off the page; until it is deployed the walkman plays a sample track.
     const NOW_PLAYING_URL = (window.LINKS && window.LINKS.NOW_PLAYING_URL) || '/api/now-playing';
     const spotify = (function () {
-      const wm = $('walkman'), title = $('sp-title'), artist = $('sp-artist'), left = $('sp-left'), bar = $('sp-bar'), cover = $('sp-cover'), listen = $('sp-listen'), note = $('sp-note');
+      const wm = $('walkman'), title = $('sp-title'), artist = $('sp-artist'), left = $('sp-left'), bar = $('sp-bar'), cover = $('sp-cover'), listen = $('sp-listen'), note = $('sp-note'), me = $('sp-me');
       const DEMO = { isPlaying: true, title: 'Sample song', artist: 'Last.fm is not connected yet', durationMs: 214000, progressMs: 0 };
       let track = null, polledAt = 0, demo = true, seen = { key: '', at: 0 };
       const fmt = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -523,17 +536,18 @@
         const p = progress();
         left.textContent = track.durationMs ? '-' + fmt(track.durationMs - p) : '--:--';
         bar.style.width = track.durationMs ? (p / track.durationMs * 100).toFixed(1) + '%' : '0%';
-        wm.dataset.state = track.isPlaying ? 'playing' : 'paused';
       }
-      // album cover, shrunk to 32x32 so it reads as pixel art; without Spotify a little vinyl record is drawn instead
-      const cg = cover.getContext('2d'); cg.imageSmoothingEnabled = true;
+      // album cover at full resolution; without one a little vinyl record is drawn instead (on a 32x32 grid, scaled up)
+      const cg = cover.getContext('2d'); cg.imageSmoothingQuality = 'high';
       function vinyl() {
+        cg.setTransform(10, 0, 0, 10, 0, 0);
         cg.fillStyle = '#6b5bd6'; cg.fillRect(0, 0, 32, 32);
         for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
           const d = Math.hypot(x - 15.5, y - 15.5);
           if (d < 13) { cg.fillStyle = d < 4 ? '#e0fd72' : d < 5.5 ? '#252525' : (Math.round(d) % 3 ? '#1b1b22' : '#2c2c36'); cg.fillRect(x, y, 1, 1); }
         }
         cg.fillStyle = '#fff'; cg.fillRect(9, 8, 2, 2); cg.fillRect(11, 7, 1, 1);
+        cg.setTransform(1, 0, 0, 1, 0, 0);
       }
       let coverUrl = null;
       function setCover(url) {
@@ -541,14 +555,17 @@
         coverUrl = url;
         if (!url) return vinyl();
         const im = new Image();
-        im.onload = () => { if (coverUrl === url) { cg.clearRect(0, 0, 32, 32); cg.drawImage(im, 0, 0, 32, 32); } };
+        im.onload = () => { if (coverUrl === url) { cg.clearRect(0, 0, 320, 320); cg.drawImage(im, 0, 0, 320, 320); } };
         im.onerror = () => { if (coverUrl === url) vinyl(); };
         im.src = url;
       }
       function show() {
         setCover(demo ? null : track.cover);
         title.textContent = track.title; artist.textContent = track.artist;
-        title.classList.toggle('scroll', title.scrollWidth > title.parentElement.clientWidth);
+        // headphones on the ears only while a real song is playing, otherwise round the neck
+        const on = !demo && track.isPlaying, mg = me.getContext('2d');
+        mg.clearRect(0, 0, 36, 42); mg.drawImage(Beach.meFrame(0, false, on ? 'ears' : 'neck'), 0, 0);
+        me.setAttribute('aria-label', on ? 'Pixel Tharun listening with headphones on' : 'Pixel Tharun with headphones round the neck');
         listen.href = demo ? 'https://open.spotify.com' : `https://open.spotify.com/search/${spotifyQuery()}`;
         note.textContent = demo ? 'Sample track. Last.fm is not connected yet (see api/now-playing.js).' : track.isPlaying ? 'Playing right now.' : 'Not playing at the moment. This is the last song I played.';
         paint();

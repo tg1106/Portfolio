@@ -355,7 +355,7 @@
   drawLines();
 
   const TEXT = 'h1, h2, .about-name, .lede, .byline, .sec-head p, .pass p, .foot p';            // measured by their text, not their full-width box
-  const BOXES = '.nav, .pill, .btn, .letter, .deck-wrap, .cards > *, .stats li, .rows li, .about-photo, .socials, .heat-panel, .edu, .tabs, .walkman, .wm-listen, .book, .diary-nav, .edu-grove, .sand-line, .cta, .foot .links, .logo';
+  const BOXES = '.nav, .pill, .btn, .letter, .deck-wrap, .cards > *, .stats li, .rows li, .about-photo, .socials, .heat-panel, .edu, .tabs, .walkman, .wm-listen, .wm-me, .book, .diary-nav, .edu-grove, .sand-line, .cta, .foot .links, .logo';
   function layoutProps() {
     const sy = window.scrollY, body = document.body;
     layer.style.height = body.offsetHeight + 'px';
@@ -428,12 +428,13 @@
     const names = m.dataset.logos.split(',');
     const item = (n) => {
       const L = window.LOGOS[n];
-      return `<span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${L.color}" d="${L.d}"/></svg>${L.title}</span><span class="plus">+</span>`;
+      const icon = L.img ? `<img src="${L.img}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${L.color}" d="${L.d}"/></svg>`;
+      return `<span class="tk">${icon}${L.title}</span><span class="plus">+</span>`;
     };
     const reps = Math.max(2, Math.ceil(900 / (names.length * 230)));
     const half = Array.from({ length: reps }, () => names.map(item).join('')).join('');
     m.setAttribute('role', 'img');
-    m.setAttribute('aria-label', 'Tech stack used: ' + names.map((n) => window.LOGOS[n].title).join(', '));
+    m.setAttribute('aria-label', (m.dataset.label || 'Tech stack used') + ': ' + names.map((n) => window.LOGOS[n].title).join(', '));
     m.innerHTML = `<div class="track" aria-hidden="true"><div class="half">${half}</div><div class="half">${half}</div></div>`;
   });
 })();

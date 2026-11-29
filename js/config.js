@@ -13,5 +13,7 @@ window.LINKS = {
   "PROJECT_2_LIVE": "",
   "PORTFOLIO_GITHUB": "https://github.com/tg1106/Portfolio",
   "PORTFOLIO_LIVE": "",
+  "ZBC_GITHUB": "https://github.com/Zero-Bugs-Club/the-website",
+  "ZBC_LIVE": "https://zerobugsclub.netlify.app/",
   "NOW_PLAYING_URL": ""
 };

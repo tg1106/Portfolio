@@ -579,7 +579,7 @@
       return { start };
     })();
 
-    // Intro: the first screen is sea (8/10) and shore (2/10). Two seconds after load the page glides down to About, so the sea slides up and away.
+    // Intro: the first screen is sea (8/10) and shore (2/10). 1.3 seconds after load the page glides down to About, so the sea slides up and away.
     // Every load starts at the top (no restored scroll position). Skipped for a #link or reduced motion. Cancelled by real intent only:
     // a touch, a click, a scrolling key, or a wheel/trackpad scroll of more than 2px (tiny trackpad jitter does not count).
     (function () {
@@ -604,7 +604,7 @@
             scrollTo(0, target() * e);                       // the target is re-read each frame, so late layout shifts cannot leave it short
             if (k < 1) requestAnimationFrame(step); else root.classList.remove('jumping');
           })(t0);
-        }, 2000);
+        }, 1300);
       };
       if (document.readyState === 'complete') start(); else addEventListener('load', start);
     })();

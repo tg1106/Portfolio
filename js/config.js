@@ -6,7 +6,7 @@ window.LINKS = {
   "LEETCODE_URL": "https://leetcode.com/u/BNA6MtpEWL/",
   "WEBSITE_URL": "https://thee-website.vercel.app",
   "EMAIL": "tharungopinath.work@gmail.com",
-  "RESUME_URL": "assets/resume.pdf",
+  "RESUME_URL": "assets/Tharun_G_Resume.pdf",
   "PROJECT_1_GITHUB": "https://github.com/tg1106/Build-GPT-Tokenizer-from-Scratch",
   "PROJECT_1_LIVE": "",
   "PROJECT_2_GITHUB": "https://github.com/tg1106/solar-irradiance-india",

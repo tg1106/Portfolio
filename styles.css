@@ -31,6 +31,8 @@ p { margin: 0; }
 .logo { font: 800 22px/1 var(--display); white-space: nowrap; letter-spacing: -.03em; }
 .links { display: flex; gap: 28px; margin-left: auto; margin-right: 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .links a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.links a, .nav .btn { white-space: nowrap; }
+@media (max-width: 1180px) { .nav .links { gap: 14px; margin-right: 0; font-size: 12px; letter-spacing: .02em; } }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; background: var(--ink); color: var(--sand);
   font: 600 15px/1.2 Inter, sans-serif; box-shadow: var(--lift); transition: transform .15s, box-shadow .15s; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 16px rgba(0,0,0,.2); }
@@ -251,6 +253,7 @@ html[data-night="1"] .edu { filter: brightness(.86); }
 .rows li:hover { transform: translateX(10px); }
 .rows span { font: 700 clamp(22px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.02em; }
 .rows em { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; font-style: normal; }
+#experience .rows em { font-size: clamp(16px, 1.8vw, 20px); font-weight: 600; color: var(--muted); }
 
 /* ---------- CTA + footer ---------- */
 .cta { position: relative; max-width: 1408px; margin: 120px auto 0; padding: 88px clamp(24px, 5vw, 72px) 250px; border-radius: 32px; overflow: hidden; display: grid; gap: 26px; justify-items: start;

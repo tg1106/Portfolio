@@ -20,6 +20,7 @@ body {
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
   background: radial-gradient(ellipse 90% 70% at var(--glow-x) -8%, color-mix(in srgb, var(--glow) calc(var(--glow-a) * 100%), transparent), transparent 70%); }
 main, footer { position: relative; z-index: 1; }
+main { overflow-x: clip; }   /* tilted cards must not widen the page on phones */
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 p { margin: 0; }
@@ -319,15 +320,19 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
-  .links { display: none; }
-  .nav { justify-content: space-between; }
+  .nav { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; padding-left: 16px; }
+  .nav .links { order: 1; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
+  .links a { padding: 8px 0; }
+  .foot .links { gap: 0 20px; }
+  section[id] { scroll-margin-top: 130px; }
+  #beach-props { overflow-x: clip; }
   .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .about-copy .display { white-space: normal; }
     .about-photo { justify-self: center; }
   .cards { grid-template-columns: 1fr; }
   .deck-wrap { flex-direction: column; gap: 24px; }
   .edu-grove { display: none; }
-  .walkman { grid-template-columns: 1fr; padding-right: 22px; justify-items: center; }
+  .walkman { grid-template-columns: 1fr; padding: 56px 22px 22px; justify-items: center; }
   .wm-main { width: 100%; }
   .wm-row { justify-content: center; }
   .wm-listen { writing-mode: horizontal-tb; width: auto; padding: 10px 16px; }
@@ -337,9 +342,10 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
 }
 @media (max-width: 700px) {
   .deck-wrap { align-items: flex-start; }
-  .deck { width: min(340px, calc(100vw - 40px)); aspect-ratio: 340 / 440; }
+  .deck { width: min(340px, calc(100vw - 40px)); aspect-ratio: auto; height: 450px; }
   .postcard { grid-template-columns: 1fr; grid-template-rows: 120px 1fr; }
   .stamp { left: auto; right: 6px; width: 92px; }
+  .stamp b { font-size: 13px; letter-spacing: .02em; } .stamp-cert b { font-size: 10px; letter-spacing: 0; }
   .pc-address { padding-top: 14px; line-height: 26px; background: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(37,37,37,.2) 25px 26px); }
   .pc-address h3 { font-size: 20px; line-height: 26px; } .pc-address .pc-text, .pc-address .more, .pc-post { font-size: 13px; } .tk { font-size: 14px; } .marquee { height: 44px; }
   .deck-ui { grid-auto-flow: column; align-items: center; }
@@ -350,6 +356,12 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
 @media (max-width: 600px) {
   .rows li { flex-direction: column; align-items: flex-start; }
   #experience .rows em { justify-content: flex-start; }
+}
+@media (max-width: 400px) {
+  .nav { gap: 10px; }
+  .logo { font-size: 19px; }
+  .nav .btn { padding: 10px 14px; }
+  .cta .btn { padding-inline: 14px; font-size: 14px; max-width: 100%; overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

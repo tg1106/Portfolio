@@ -63,6 +63,7 @@ section[id] { scroll-margin-top: 90px; }   /* anchors land below the sticky nav 
 .about-copy { display: grid; gap: 20px; justify-items: start; }
 .about-name { font: 800 clamp(34px, 5vw, 68px)/1.05 var(--display); letter-spacing: -.03em; }
 .about-copy .display { margin: 0; font-size: clamp(16px, 1.8vw, 24px); white-space: nowrap; }
+.about-copy .lede { font-size: clamp(15px, 1.2vw, 17px); }
 .about-photo { margin: 0; justify-self: start; width: 100%; max-width: 360px; display: grid; justify-items: center; gap: 26px; }
 .about-photo img { display: block; width: 100%; height: auto; border-radius: 28px; transform: rotate(2deg); box-shadow: 0 14px 30px rgba(0,0,0,.22); image-rendering: auto; }
 .socials { display: flex; gap: 12px; }
@@ -271,8 +272,14 @@ html[data-night="1"] .edu { filter: brightness(.86); }
 .rows li:hover { transform: translateX(10px); }
 .rows span { font: 700 clamp(22px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.02em; }
 .rows em { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; font-style: normal; }
-#experience .rows em { font-size: clamp(16px, 1.8vw, 20px); font-weight: 600; color: var(--muted); }
-#experience .rows em { align-items: center; }
+/* experience: no rules or cards, each role is marked by a starfish */
+.trail { list-style: none; max-width: 1080px; margin: 0; padding: 0; }
+.trail li { display: grid; grid-template-columns: 44px max-content minmax(0, 1fr); align-items: center; gap: 22px; }
+.trail li + li { margin-top: 44px; }
+.trail span { font: 700 clamp(22px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.02em; }
+.trail em { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; font-style: normal; font-size: clamp(16px, 1.8vw, 20px); font-weight: 600; color: var(--muted); }
+.star { width: 44px; height: 44px; filter: drop-shadow(3px 4px 0 rgba(0,0,0,.25)); transition: transform .45s steps(3); }
+.trail li:hover .star { transform: rotate(72deg); }
 .exp-logo { width: auto; height: 44px; padding: 6px 10px; border-radius: 10px; background: #fff; }
 .exp-logo-dark { padding: 6px; background: #111; }
 
@@ -355,7 +362,9 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
 }
 @media (max-width: 600px) {
   .rows li { flex-direction: column; align-items: flex-start; }
-  #experience .rows em { justify-content: flex-start; }
+  .trail li { grid-template-columns: 36px minmax(0, 1fr); gap: 6px 14px; }
+  .trail em { grid-column: 2; justify-content: flex-start; }
+  .star { width: 36px; height: 36px; }
 }
 @media (max-width: 400px) {
   .nav { gap: 10px; }
@@ -367,6 +376,7 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
   html { scroll-behavior: auto; }
   .zoro { display: block; left: 14%; }
   .track, .boat, .boat-in, .prop-crab, .prop-palm canvas, .postcard.wash, .wm-cover i, .cat-head, .cat-lids, .gh-purr { animation: none; }
+  .star { transition: none; }
   .book, .cover { transition: none; }
   .postcard { transition: none; }
   .marquee { overflow-x: auto; }

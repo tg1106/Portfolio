@@ -237,13 +237,30 @@ html[data-night="1"] .edu { filter: brightness(.86); }
 
 /* ---------- track me: GitHub calendar ---------- */
 .heat-panel { padding: 22px 22px 16px; border-radius: 24px; background: #12312f; color: #e8f4ee; box-shadow: var(--lift); }
+.heat-panel { position: relative; }
+.gh-cat { position: absolute; left: 28px; top: -65px; width: 100px; height: 80px; pointer-events: none; }
+/* the cat bobs, shivers while it purrs, and blinks; the paws never move */
+.cat-head { animation: cat-purr 4s ease-in-out infinite; }
+.cat-lids { opacity: 0; animation: cat-blink 4s steps(1) infinite; }
+.gh-purr { position: absolute; left: 134px; top: -48px; font: 700 13px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); pointer-events: none; opacity: 0; animation: cat-word 4s ease-out infinite; }
+@keyframes cat-purr { 0%, 40%, 90%, 100% { transform: translate(0, 0); } 45% { transform: translate(0, -.8px); }
+  50%, 58%, 66%, 74%, 82% { transform: translate(-.25px, -.8px); } 54%, 62%, 70%, 78%, 86% { transform: translate(.25px, -.8px); } }
+@keyframes cat-blink { 0% { opacity: 0; } 20%, 62% { opacity: 1; } 24%, 84% { opacity: 0; } }
+@keyframes cat-word { 0%, 45% { opacity: 0; translate: 0 6px; } 55%, 80% { opacity: 1; } 95%, 100% { opacity: 0; translate: 8px -8px; } }
 .heat-scroll { overflow-x: auto; padding-bottom: 6px; }
-.heat { --c: 17px; display: grid; grid-template-columns: 30px repeat(var(--cols, 53), var(--c)); grid-template-rows: 16px repeat(7, var(--c)); gap: 4px; width: max-content; }
-.heat i { display: block; border-radius: 3px; background: rgba(255,255,255,.09); }
+.heat { display: grid; grid-template-columns: 30px repeat(var(--cols, 58), minmax(0, 1fr)); grid-template-rows: 16px; gap: 4px; min-width: 900px; }
+.heat-top, .heat-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0; font-size: 13px; color: #9fc5bb; }
+.heat-top { margin-bottom: 14px; }
+.heat-top svg { width: 16px; height: 16px; color: #e0fd72; }
+.heat-foot { justify-content: space-between; flex-wrap: wrap; margin-top: 12px; }
+.heat-foot b { color: #e8f4ee; }
+.heat-key { display: flex; align-items: center; gap: 5px; }
+.heat-key i { width: 12px; height: 12px; }
+.heat i, .heat-key i { display: block; aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,.09); }
 .heat span { font-size: 12px; line-height: 16px; color: #9fc5bb; white-space: nowrap; }
-.heat .dow { font-size: 11px; line-height: var(--c); }
-.heat i.l1 { background: #1f6f66; } .heat i.l2 { background: #2fa58f; }
-.heat i.l3 { background: #6fd8b5; } .heat i.l4 { background: #e0fd72; }
+.heat .dow { font-size: 11px; align-self: center; }
+.heat i.l1, .heat-key i.l1 { background: #1f6f66; } .heat i.l2, .heat-key i.l2 { background: #2fa58f; }
+.heat i.l3, .heat-key i.l3 { background: #6fd8b5; } .heat i.l4, .heat-key i.l4 { background: #e0fd72; }
 
 
 /* ---------- skills rows ---------- */
@@ -254,6 +271,9 @@ html[data-night="1"] .edu { filter: brightness(.86); }
 .rows span { font: 700 clamp(22px, 3vw, 40px)/1.1 var(--display); letter-spacing: -.02em; }
 .rows em { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; font-style: normal; }
 #experience .rows em { font-size: clamp(16px, 1.8vw, 20px); font-weight: 600; color: var(--muted); }
+#experience .rows em { align-items: center; }
+.exp-logo { width: auto; height: 44px; padding: 6px 10px; border-radius: 10px; background: #fff; }
+.exp-logo-dark { padding: 6px; background: #111; }
 
 /* ---------- CTA + footer ---------- */
 .cta { position: relative; max-width: 1408px; margin: 120px auto 0; padding: 88px clamp(24px, 5vw, 72px) 250px; border-radius: 32px; overflow: hidden; display: grid; gap: 26px; justify-items: start;
@@ -329,11 +349,12 @@ html[data-night="1"] .boat canvas, html[data-night="1"] .zoro { filter: brightne
 }
 @media (max-width: 600px) {
   .rows li { flex-direction: column; align-items: flex-start; }
+  #experience .rows em { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .zoro { display: block; left: 14%; }
-  .track, .boat, .boat-in, .prop-crab, .prop-palm canvas, .postcard.wash, .wm-cover i { animation: none; }
+  .track, .boat, .boat-in, .prop-crab, .prop-palm canvas, .postcard.wash, .wm-cover i, .cat-head, .cat-lids, .gh-purr { animation: none; }
   .book, .cover { transition: none; }
   .postcard { transition: none; }
   .marquee { overflow-x: auto; }
